@@ -5,6 +5,11 @@ description: 列出当前所有在线玩家的延迟
 author: PingLogs
 api-version: '26.3'
 
+commands:
+  pingall:
+    description: 列出当前所有在线玩家的延迟
+    usage: /pingall
+
 permissions:
   pinglogs.pingall:
     description: 允许使用 /pingall 查看所有在线玩家的延迟

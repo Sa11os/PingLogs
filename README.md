@@ -13,7 +13,7 @@ PingLogs 是面向 **Paper 26.3** 的 Minecraft 服务端插件。OP 或被授�
   - 红色：`150ms` 及以上（较高）
 - 没有在线玩家时提示：`当前没有在线玩家`
 - 仅 OP、被授予 `pinglogs.pingall` 的玩家，以及控制台可以使用 `/pingall`
-- 普通玩家无法在补全中看到该命令；若直接输入，会收到：`你没有权限使用 /pingall`
+- 没有权限的玩家输入 `/pingall` 时，会收到：`你没有权限使用 /pingall`
 
 ## 环境要求
 
@@ -22,10 +22,11 @@ PingLogs 是面向 **Paper 26.3** 的 Minecraft 服务端插件。OP 或被授�
 
 ## 安装
 
-1. 下载 `PingLogs-1.0.0.jar`
+1. 下载 `PingLogs-1.0.1.jar`
 2. 将 JAR 放入服务端的 `plugins/` 目录
 3. 启动或重启 Paper 服务端
 4. 控制台出现 `PingLogs 已启用` 即表示加载成功
+5. 如果使用 PlugMan 等插件热加载，执行 `/plugman load PingLogs-1.0.1` 后即可直接使用 `/pingall`
 
 ## 命令
 
@@ -63,7 +64,7 @@ Steve           180ms
 构建成功后，插件 JAR 位于：
 
 ```text
-build/libs/PingLogs-1.0.0.jar
+build/libs/PingLogs-1.0.1.jar
 ```
 
 运行测试：
@@ -91,6 +92,7 @@ git push origin v1.0.0
 ## 实现说明
 
 - 插件描述文件使用稳定的 `plugin.yml`，并设置 `api-version: '26.3'`
-- `/pingall` 通过 Paper 26.3 推荐的 `BasicCommand` / Brigadier 命令 API 注册，命令由 `LifecycleEvents.COMMANDS` 生命周期管理
-- `canUse` 控制命令是否对发送者可见和可执行；`execute` 会再次检查权限，未授权时发送明确的拒绝消息
+- `/pingall` 在 `plugin.yml` 的 `commands:` 中声明，并在 `onEnable()` 里通过 `getCommand("pingall").setExecutor(...)` 绑定执行器
+- 这种注册方式在服务器正常启动和 PlugMan 热加载时都会立即生效
+- 命令执行器检查权限：控制台、OP 和被授予 `pinglogs.pingall` 的玩家可以看到延迟列表；未授权时发送 `你没有权限使用 /pingall`
 - 输出使用 Adventure `Component`，便于在游戏内显示颜色
