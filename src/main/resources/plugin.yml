@@ -1,0 +1,11 @@
+name: PingLogs
+version: '${version}'
+main: dev.pinglogs.PingLogsPlugin
+description: 列出当前所有在线玩家的延迟
+author: PingLogs
+api-version: '26.3'
+
+permissions:
+  pinglogs.pingall:
+    description: 允许使用 /pingall 查看所有在线玩家的延迟
+    default: op
